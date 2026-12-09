@@ -1018,6 +1018,7 @@ define token instr16(16)
     imm10s      = (0, 9) signed
     xwi37_ls    = (7, 7)
     swid9       = (0, 8)
+    ifc9        = (0, 8)
     rt5e1       = (4, 7)
     rt5e2       = (4, 7)
     ra5e1       = (0, 3)
@@ -1136,6 +1137,13 @@ rel8: addr is imm8s [ addr = inst_start + (imm8s << 1); ] { export *:4 addr; }
 :bnez38 rt3b,rel8 is $(I16) & opc4=0b1001 & rt3b & rel8 { if(rt3b != 0) goto rel8; }
 
 :j8    rel8 is $(I16) & opc7=0b1010101     & rel8 { goto rel8; }
+
+# Inline function call (IFC): ifcall9 jumps forward into a shared tail and records the next instruction in ifc_lp; ifret16 (0x83ff, the one
+# mov55 encoding with both operands sp) returns through ifc_lp. The offset is nine bits, unsigned, in halfwords.
+ifc9rel: addr is ifc9 [ addr = inst_start + (ifc9 << 1); ] { export *:4 addr; }
+:ifcall9 ifc9rel is $(I16) & opc6=0b111100 & ifc9rel { ifc_lp = inst_next; call ifc9rel; }
+:ifret16 is $(I16) & opc5=0b00000 & rt5=0x1f & ra5=0x1f { return [ifc_lp]; }
+
 :jr5   rb5  is $(I16) & opc10=0b1011101000 & rb5  { goto [rb5]; }
 :ret5  rb5  is $(I16) & opc10=0b1011101100 & rb5  { return [rb5]; }
 :jral5 rb5  is $(I16) & opc10=0b1011101001 & rb5  { lp = inst_next; call [rb5]; }

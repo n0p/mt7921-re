@@ -31,8 +31,8 @@ public class DecompAll extends GhidraScript {
 			pw.println("/* " + currentProgram.getName() + ": Ghidra decompilation, annotated from tools/ghidra/annotations");
 			pw.println(" * (Annotate.java: names and comments; AutoComment.java: [auto] source files and log formats).");
 			pw.println(" * GCI accessor calls carry a decoded comment (tools/gci_comment.py; '+band' = the band offset is added).");
-			pw.println(" * 'Bad instruction / halt_baddata()': the NDS32 SLEIGH cannot follow ifcall9/ifret16 inline calls, so the C");
-			pw.println(" * stops there; the disassembly (work/dis/*.txt) and some plate comments give the rest.");
+			pw.println(" * ifcall9/ifret16 (Andes inline function calls) are defined in NDS32_MT7961/nds32.sinc, so a shared tail is a function.");
+			pw.println(" * A remaining 'Bad instruction / halt_baddata()' is data or an undecoded instruction: the disassembly (work/dis/*.txt) gives the rest.");
 			pw.println(" * Look a function up by address: tools/fshow.sh 0xADDR. Register glossary:");
 			for (MemoryBlock b : currentProgram.getMemory().getBlocks()) {
 				if (!b.getName().startsWith("mmio_")) {

@@ -225,10 +225,11 @@ recreate them.
 ### tools/ghidra/
 | file | what it is |
 |---|---|
-| `NDS32_MT7961/` | Ghidra extension: NDS32 processor (SLEIGH) with EX9 support, for the MT7961 WM MCU |
+| `NDS32_MT7961/` | Ghidra extension: NDS32 processor (SLEIGH) with EX9 support and the `ifcall9`/`ifret16` inline-call instructions, for the MT7961 WM MCU. After changing `nds32.sinc` recompile with `/opt/ghidra/support/sleigh -a tools/ghidra/NDS32_MT7961/data/languages` and reinstall the extension |
 | `SetupMt7961.java`, `SeedFunctions.java` | map the firmware regions, set `$gp` and entry points; seed functions at NDS32 prologues |
 | `Ex9Gen.java`, `GpRefs.java` | generate the EX9 instruction-table SLEIGH include; create references for gp-relative accesses |
 | `LabelCmdTable.java` | label an MCU command dispatch table and create its handlers |
+| `BadInstr.java` | count the "Bad Instruction" bookmarks (where the decompiled C stops) and show what they are |
 | `Decomp.java`, `DecompAll.java` | decompile selected functions; decompile everything into one file with a register glossary |
 | `Annotate.java`, `MmioVolatile.java`, `AutoComment.java` | apply the annotations; keep MMIO blocks volatile; add automatic per-function context |
 | `annotations/gen_ram.py`, `annotations/gen_rom.py` | annotation sources (functions, registers, comments) |
